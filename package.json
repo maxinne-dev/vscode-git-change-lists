@@ -105,6 +105,12 @@
         "title": "Commit (with Guard)",
         "category": "Smart Commit",
         "icon": "$(git-commit)"
+      },
+      {
+        "command": "smartCommit.setListColor",
+        "title": "Set Change List Color",
+        "category": "Smart Commit",
+        "icon": "$(paintcan)"
       }
     ],
     "menus": {
@@ -128,7 +134,7 @@
       "view/item/context": [
         {
           "command": "smartCommit.setActiveList",
-          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/ && viewItem != changeListActive",
+          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/ && viewItem != changeListActive && viewItem != changeListReadOnly",
           "group": "1_state@1"
         },
         {
@@ -153,12 +159,17 @@
         },
         {
           "command": "smartCommit.renameList",
-          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/",
+          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/ && viewItem != changeListReadOnly",
           "group": "3_edit@1"
         },
         {
+          "command": "smartCommit.setListColor",
+          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/ && viewItem != changeListReadOnly",
+          "group": "3_edit@2"
+        },
+        {
           "command": "smartCommit.deleteList",
-          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/ && viewItem != changeListDefault",
+          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/ && viewItem != changeListDefault && viewItem != changeListReadOnly",
           "group": "3_edit@2"
         },
         {

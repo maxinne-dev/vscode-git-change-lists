@@ -37,6 +37,7 @@ Smart Commit transforms how you organize Git changes by introducing **change lis
 - ✓ **Custom Named Change Lists** - Create unlimited change lists to organize your work
 - ✓ **Active List Auto-Assignment** - New changes automatically go to your active list
 - ✓ **Drag-and-Drop Organization** - Move files between lists with intuitive gestures
+- ✓ **Patch Management** - Generate and apply patches per change list
 - ✓ **List & Tree View Modes** - Switch between flat and hierarchical file displays
 - ✓ **Commit Guard** - Warns when staging files from multiple lists
 - ✓ **Git Integration** - Works seamlessly with VS Code's built-in Git
@@ -398,13 +399,7 @@ Combine with traditional Git workflows:
 
 Smart Commit is actively developed. Here's what's planned for future releases:
 
-### Version 0.1.0 (Planned)
-
-#### Patch Management
-- **Apply Patches to Change Lists**: Import `.patch` or `.diff` files directly into a specific change list without immediate commit
-- **Generate Patches from Lists**: Export change lists as patch files for sharing or archiving
-- **Patch Metadata Preservation**: Maintain author, timestamp, and commit message information
-- **Multi-File Patch Support**: Transactional application of patches affecting multiple files
+### Version 0.1.0 (In Progress)
 
 #### Enhanced UI
 - **Change List Colors**: Assign custom colors to lists for visual identification
