@@ -51,6 +51,12 @@ First public release of Smart Commit! This release brings JetBrains-style change
   - File status mapping (Modified, Added, Deleted, Renamed, etc.)
   - Compatible with VS Code's built-in Git extension
 
+- **Patch Management**
+  - Create patches from change lists (Copy to Clipboard / Save to File)
+  - Apply patches to specific change lists (From Clipboard / From File)
+  - Support for untracked files in patches
+  - Robust handling of non-ASCII filenames and quoted paths
+
 - **Commit Guard Service**
   - Validates staged files before commit
   - Warns when files from multiple change lists are staged
@@ -110,8 +116,6 @@ First public release of Smart Commit! This release brings JetBrains-style change
 ### Known Limitations
 
 - **Commit Guard**: Cannot intercept native commit button click (only keybindings work)
-- **Patch Application**: Not yet implemented (planned for v0.1.0)
-- **Patch Generation**: Not yet implemented (planned for v0.1.0)
 - **Untracked Files**: No special handling yet (appear in Default list)
 - **Change List Colors**: Not yet supported (planned for v0.1.0)
 

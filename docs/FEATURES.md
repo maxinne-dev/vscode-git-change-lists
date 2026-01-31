@@ -480,6 +480,43 @@ Smart Commit works alongside other Git tools:
 - Git hooks: Work as expected
 - CI/CD systems: No interference
 
+### Patch Management
+
+Smart Commit allows you to share code snippets or transfer changes between lists using standard Git patches.
+
+#### Creating Patches
+
+You can generate a patch file from any change list, including untracked files.
+
+**Methods:**
+1. Right-click a change list -> **Create Patch...**
+2. Choose destination:
+   - **Copy to Clipboard**: For quick sharing via instant messaging
+   - **Save to File**: Creates a `.patch` file on disk
+
+**Features:**
+- Includes all files in the list (Modified, Added, Deleted, Renamed)
+- **Untracked Files**: Automatically detected and included (via `intent-to-add`)
+- **Binary Files**: Handled correctly if Git supports them
+- **Encoding**: Properly handles non-ASCII filenames
+
+#### Applying Patches
+
+Import changes from a patch file directly into a specific change list.
+
+**Methods:**
+1. Right-click a change list -> **Apply Patch...**
+   - Or use Command Palette: `Smart Commit: Apply Patch`
+2. Choose source:
+   - **From Clipboard**: Pastes patch content from clipboard
+   - **From File**: Select a `.patch` or `.diff` file from disk
+
+**Behavior:**
+- Applies the patch to the working directory (via `git apply`)
+- Automatically detects affected files (including new/untracked ones)
+- Moves all affected files to the target change list
+- Preserves file tracking status where possible
+
 ---
 
 ## Commit Guard
