@@ -1,6 +1,8 @@
 # Feature: Integrated Staging Workflow
 
-> Replaces direct commit with a staging-based flow that integrates with VS Code's native commit UI and other extensions.
+> **Status: ✓ Implemented in v0.0.1**
+>
+> This document describes the integrated staging workflow that replaced direct commits with a staging-based flow that integrates with VS Code's native commit UI and other extensions.
 
 ## Overview
 
@@ -269,19 +271,21 @@ Each change list inline action:
 
 ## Implementation Checklist
 
-- [ ] Add `autoAssignStagedFiles` configuration option
-- [ ] Add `commitGuard.enabled` configuration option
-- [ ] Implement Git index change watcher in `GitService`
-- [ ] Implement auto-assignment of externally staged files
-- [ ] Implement `validateStagedFiles()` function
-- [ ] Create guard dialog UI
-- [ ] Implement command override for commit guard
-- [ ] Implement `unstageFiles()` function
-- [ ] Implement post-commit cleanup (remove committed files from lists)
-- [ ] Remove or repurpose `commitList` command
-- [ ] Update `stageList` to be the primary action
-- [ ] Update inline action icons
-- [ ] Update documentation
+> **All items completed in v0.0.1**
+
+- [x] Add `autoAssignStagedFiles` configuration option ✓
+- [x] Add `commitGuard.enabled` configuration option ✓
+- [x] Implement Git index change watcher in `GitService` ✓
+- [x] Implement auto-assignment of externally staged files ✓
+- [x] Implement `validateStagedFiles()` function ✓
+- [x] Create guard dialog UI ✓
+- [x] Implement command override for commit guard ✓
+- [x] Implement `unstageFiles()` function ✓
+- [x] Implement post-commit cleanup (remove committed files from lists) ✓
+- [x] Remove or repurpose `commitList` command ✓
+- [x] Update `stageList` to be the primary action ✓
+- [x] Update inline action icons ✓
+- [x] Update documentation ✓
 
 ## Edge Cases
 
@@ -300,3 +304,11 @@ Each change list inline action:
 For existing users:
 - The `commitList` command will show a deprecation notice pointing to the new workflow
 - After 2 minor versions, remove the command entirely
+
+---
+
+## See Also
+
+- [USER_GUIDE.md](USER_GUIDE.md) - Practical usage instructions for staging workflow
+- [FEATURES.md](FEATURES.md#commit-guard) - Complete commit guard feature documentation
+- [CONFIGURATION.md](CONFIGURATION.md) - Configuration options for staging and commit guard
