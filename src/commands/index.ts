@@ -42,7 +42,7 @@ export function registerCommands(
       if (name) {
         try {
           const setActive = configService.getAutoActivateNew();
-          await changeListManager.create(name.trim(), undefined, setActive);
+          await changeListManager.create(name.trim(), undefined, undefined, setActive);
           vscode.window.showInformationMessage(`Change list "${name}" created`);
         } catch (error) {
           vscode.window.showErrorMessage(`Failed to create change list: ${error}`);
@@ -131,11 +131,13 @@ export function registerCommands(
       } else {
         // Show quick pick to select a list
         const lists = changeListManager.getLists();
-        const items = lists.map((list) => ({
-          label: list.name,
-          description: list.isActive ? '(Active)' : list.isDefault ? '(Default)' : undefined,
-          listId: list.id,
-        }));
+        const items = lists
+          .filter(list => !list.isReadOnly)
+          .map((list) => ({
+            label: list.name,
+            description: list.isActive ? '(Active)' : list.isDefault ? '(Default)' : undefined,
+            listId: list.id,
+          }));
 
         const selected = await vscode.window.showQuickPick(items, {
           placeHolder: 'Select a change list to set as active',
@@ -155,6 +157,68 @@ export function registerCommands(
       }
     })
   );
+
+  // Set Change List Color
+  disposables.push(
+    vscode.commands.registerCommand(COMMANDS.SET_LIST_COLOR, async (node?: ChangeListNode) => {
+      let listId: string | undefined;
+
+      if (node && node.type === 'changeList') {
+        listId = node.changeList.id;
+      } else {
+        // Show quick pick to select a list
+        const lists = changeListManager.getLists();
+        const items = lists.map((list) => ({
+          label: list.name,
+          description: list.isActive ? '(Active)' : list.isDefault ? '(Default)' : undefined,
+          listId: list.id,
+        }));
+
+        const selected = await vscode.window.showQuickPick(items, {
+          placeHolder: 'Select a change list to set color',
+        });
+
+        if (selected) {
+          listId = selected.listId;
+        }
+      }
+
+      if (!listId) {
+        return;
+      }
+
+      // Predefined colors from VS Code theme colors
+      const colors = [
+        { label: 'Default (None)', value: undefined },
+        { label: '$(circle-large-filled) Red', value: 'charts.red' },
+        { label: '$(circle-large-filled) Blue', value: 'charts.blue' },
+        { label: '$(circle-large-filled) Green', value: 'charts.green' },
+        { label: '$(circle-large-filled) Yellow', value: 'charts.yellow' },
+        { label: '$(circle-large-filled) Orange', value: 'charts.orange' },
+        { label: '$(circle-large-filled) Purple', value: 'charts.purple' },
+      ];
+
+      const selectedColor = await vscode.window.showQuickPick(colors, {
+        placeHolder: 'Select a color',
+      });
+
+      // We explicitly check if undefined was selected (to clear) or a value was selected
+      // Note: selectedColor is undefined if user cancels, so we need to handle that distinction if possible
+      // But here user picks 'Default' which has value undefined.
+      // So if selectedColor is NOT undefined, we proceed.
+      // Wait, if user cancels, selectedColor is undefined.
+      // If user picks 'Default', selectedColor is the object { label: ..., value: undefined }
+
+      if (selectedColor) {
+        try {
+          await changeListManager.setColor(listId, selectedColor.value);
+        } catch (error) {
+          vscode.window.showErrorMessage(`Failed to set color: ${error}`);
+        }
+      }
+    })
+  );
+
 
   // Move to Change List
   disposables.push(
@@ -182,11 +246,13 @@ export function registerCommands(
           label: '$(add) Create New Change List...',
           listId: '__new__',
         },
-        ...lists.map((list) => ({
-          label: list.name,
-          description: list.isActive ? '(Active)' : list.isDefault ? '(Default)' : undefined,
-          listId: list.id,
-        })),
+        ...lists
+          // .filter(list => !list.isReadOnly) // Allow moving to Unversioned Files (triggers unstage)
+          .map((list) => ({
+            label: list.name,
+            description: list.isActive ? '(Active)' : list.isDefault ? '(Default)' : undefined,
+            listId: list.id,
+          })),
       ];
 
       const selected = await vscode.window.showQuickPick(items, {
