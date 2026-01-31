@@ -5,7 +5,7 @@
   "version": "0.0.1",
   "publisher": "maxie-homrich",
   "engines": {
-    "vscode": "^1.74.0"
+    "vscode": "^1.103.0"
   },
   "categories": [
     "SCM Providers",
@@ -167,13 +167,6 @@
           "group": "1_move@1"
         }
       ],
-      "scm/inputBox": [
-        {
-          "command": "smartCommit.guardedCommit",
-          "when": "scmProvider == git && config.smartCommit.commitGuard.interceptCommit",
-          "group": "navigation"
-        }
-      ],
       "commandPalette": [
         {
           "command": "smartCommit.deleteList",
@@ -260,7 +253,7 @@
         },
         "smartCommit.debug.enableLogging": {
           "type": "boolean",
-          "default": false,
+          "default": true,
           "description": "Enable debug logging to the output channel (verbose)"
         }
       }
