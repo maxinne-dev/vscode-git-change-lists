@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import * as cp from 'child_process';
 import type { GitExtension, Git, Repository, Change } from '../types/git';
 import { REFRESH_DEBOUNCE_MS } from '../utils/constants';
 import { debounce } from '../utils/helpers';
@@ -274,37 +275,78 @@ export class GitService implements vscode.Disposable {
   }
 
   /**
-   * Stage specific files
+   * Stage specific files using git directly
    */
   async stageFiles(uris: vscode.Uri[]): Promise<void> {
     if (!this.repository || uris.length === 0) {
       return;
     }
 
-    logger.debug('GitService: Staging files', {
-      count: uris.length,
-      files: uris.map(u => u.fsPath),
+    const repoRoot = this.repository.rootUri.fsPath;
+    const filePaths = uris.map(u => u.fsPath);
+
+    logger.debug('GitService: Staging files via git add', {
+      count: filePaths.length,
+      repoRoot,
+      files: filePaths,
     });
 
-    await this.repository.add(uris);
-    logger.info('GitService: Files staged successfully', { count: uris.length });
+    // Use git add directly to bypass VS Code Git extension API issues
+    await this.runGitCommand(repoRoot, ['add', '--', ...filePaths]);
+
+    // Refresh repository state to pick up the changes
+    await this.repository.status();
+
+    logger.info('GitService: Files staged successfully', { count: filePaths.length });
   }
 
   /**
-   * Unstage specific files
+   * Run a git command directly
+   */
+  private runGitCommand(cwd: string, args: string[]): Promise<string> {
+    return new Promise((resolve, reject) => {
+      logger.debug('GitService: Running git command', { args, cwd });
+
+      cp.execFile('git', args, { cwd, encoding: 'utf8' }, (error, stdout, stderr) => {
+        if (error) {
+          logger.error('GitService: Git command failed', {
+            args,
+            error: error.message,
+            stderr,
+          });
+          reject(new Error(stderr || error.message));
+        } else {
+          logger.debug('GitService: Git command succeeded', { args });
+          resolve(stdout);
+        }
+      });
+    });
+  }
+
+  /**
+   * Unstage specific files using git directly
    */
   async unstageFiles(uris: vscode.Uri[]): Promise<void> {
     if (!this.repository || uris.length === 0) {
       return;
     }
 
-    logger.debug('GitService: Unstaging files', {
-      count: uris.length,
-      files: uris.map(u => u.fsPath),
+    const repoRoot = this.repository.rootUri.fsPath;
+    const filePaths = uris.map(u => u.fsPath);
+
+    logger.debug('GitService: Unstaging files via git reset', {
+      count: filePaths.length,
+      repoRoot,
+      files: filePaths,
     });
 
-    await this.repository.revert(uris);
-    logger.info('GitService: Files unstaged successfully', { count: uris.length });
+    // Use git reset HEAD to unstage files
+    await this.runGitCommand(repoRoot, ['reset', 'HEAD', '--', ...filePaths]);
+
+    // Refresh repository state to pick up the changes
+    await this.repository.status();
+
+    logger.info('GitService: Files unstaged successfully', { count: filePaths.length });
   }
 
   /**
