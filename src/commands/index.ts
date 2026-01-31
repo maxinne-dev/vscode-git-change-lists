@@ -1,7 +1,9 @@
 import * as vscode from 'vscode';
+import * as path from 'path';
 import { ChangeListManager } from '../services/changeListManager';
 import { GitService } from '../services/gitService';
 import { ConfigService } from '../services/configService';
+import { PatchService } from '../services/patchService';
 import { ChangeListTreeDataProvider } from '../providers/treeDataProvider';
 import { AnyTreeNode, ChangeListNode, FileNode } from '../types';
 import { COMMANDS } from '../utils/constants';
@@ -13,6 +15,7 @@ export function registerCommands(
   changeListManager: ChangeListManager,
   gitService: GitService,
   configService: ConfigService,
+  patchService: PatchService,
   treeDataProvider: ChangeListTreeDataProvider,
   treeView: vscode.TreeView<AnyTreeNode>
 ): vscode.Disposable[] {
@@ -312,17 +315,116 @@ export function registerCommands(
     })
   );
 
-  // Apply Patch (placeholder for Phase 7)
+  // Apply Patch
   disposables.push(
-    vscode.commands.registerCommand(COMMANDS.APPLY_PATCH, async () => {
-      vscode.window.showInformationMessage('Apply Patch feature coming soon!');
+    vscode.commands.registerCommand(COMMANDS.APPLY_PATCH, async (node?: ChangeListNode) => {
+      let targetListId: string | undefined;
+
+      if (node && node.type === 'changeList') {
+        targetListId = node.changeList.id;
+      } else {
+        // Allow applying patch without context (ask for list)
+        const lists = changeListManager.getLists();
+        const items = lists.map((list) => ({
+          label: list.name,
+          description: list.isActive ? '(Active)' : list.isDefault ? '(Default)' : undefined,
+          listId: list.id,
+        }));
+
+        const selected = await vscode.window.showQuickPick(items, {
+          placeHolder: 'Select change list to apply patch to',
+        });
+
+        if (selected) {
+          targetListId = selected.listId;
+        }
+      }
+
+      if (!targetListId) {
+        return;
+      }
+
+      const source = await vscode.window.showQuickPick(['From File', 'From Clipboard'], {
+        placeHolder: 'Where is the patch coming from?',
+      });
+
+      if (!source) {
+        return;
+      }
+
+      try {
+        if (source === 'From Clipboard') {
+          const clipboardContent = await vscode.env.clipboard.readText();
+          if (!clipboardContent) {
+            vscode.window.showWarningMessage('Clipboard is empty');
+            return;
+          }
+
+          // Create a temp file for the patch since standard git apply expects a file usually,
+          // or we pipe it. Our PatchService.applyPatchToList takes a file path.
+          // Let's defer to PatchService to handle this? 
+          // Actually, PatchService.applyPatchToList takes a path. 
+          // So we should write to a temp file.
+
+          const tempUri = vscode.Uri.file(path.join(vscode.workspace.workspaceFolders?.[0].uri.fsPath || '', 'temp_patch.diff'));
+          await vscode.workspace.fs.writeFile(tempUri, Buffer.from(clipboardContent, 'utf8'));
+
+          await patchService.applyPatchToList(targetListId, tempUri.fsPath);
+
+          // Cleanup temp file
+          await vscode.workspace.fs.delete(tempUri);
+
+        } else {
+          const uris = await vscode.window.showOpenDialog({
+            canSelectFiles: true,
+            canSelectFolders: false,
+            canSelectMany: false,
+            filters: {
+              'Patch Files': ['patch', 'diff'],
+              'All Files': ['*'],
+            },
+          });
+
+          if (uris && uris.length > 0) {
+            await patchService.applyPatchToList(targetListId, uris[0].fsPath);
+          }
+        }
+      } catch (error) {
+        vscode.window.showErrorMessage(`Failed to apply patch: ${error}`);
+      }
     })
   );
 
-  // Create Patch (placeholder for Phase 7)
+  // Create Patch
   disposables.push(
-    vscode.commands.registerCommand(COMMANDS.CREATE_PATCH, async () => {
-      vscode.window.showInformationMessage('Create Patch feature coming soon!');
+    vscode.commands.registerCommand(COMMANDS.CREATE_PATCH, async (node?: ChangeListNode) => {
+      if (!node || node.type !== 'changeList') {
+        return;
+      }
+
+      const list = node.changeList;
+
+      try {
+        const patchContent = await patchService.generatePatchForList(list.id);
+
+        if (!patchContent) {
+          vscode.window.showInformationMessage('Change list is empty or has no changes to patch.');
+          return;
+        }
+
+        const action = await vscode.window.showQuickPick(['Save to File', 'Copy to Clipboard'], {
+          placeHolder: 'What would you like to do with the patch?',
+        });
+
+        if (action === 'Copy to Clipboard') {
+          await vscode.env.clipboard.writeText(patchContent);
+          vscode.window.showInformationMessage(`Patch for "${list.name}" copied to clipboard`);
+        } else if (action === 'Save to File') {
+          await patchService.savePatchToFile(list, patchContent);
+        }
+      } catch (error) {
+        vscode.window.showErrorMessage(`Failed to create patch: ${error}`);
+      }
     })
   );
 
