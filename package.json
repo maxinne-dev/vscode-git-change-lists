@@ -2,6 +2,7 @@
   "name": "smart-commit",
   "displayName": "Smart Commit",
   "description": "JetBrains-style Change Lists for VS Code - organize your changes into named lists for focused commits",
+  "icon": "static/icon.png",
   "version": "0.0.1",
   "publisher": "maxie-homrich",
   "engines": {
