@@ -1,9 +1,9 @@
 {
-  "name": "smart-commit",
-  "displayName": "Smart Commit",
+  "name": "git-change-lists",
+  "displayName": "Git Change Lists",
   "description": "JetBrains-style Change Lists for VS Code - organize your changes into named lists for focused commits",
   "icon": "static/icon.png",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "publisher": "maxie-homrich",
   "engines": {
     "vscode": "^1.103.0"
@@ -27,204 +27,204 @@
     "views": {
       "scm": [
         {
-          "id": "smartCommit.changeLists",
+          "id": "gitChangeLists.changeLists",
           "name": "Change Lists",
           "when": "gitOpenRepositoryCount > 0",
-          "contextualTitle": "Smart Commit"
+          "contextualTitle": "Git Change Lists"
         }
       ]
     },
     "commands": [
       {
-        "command": "smartCommit.createList",
+        "command": "gitChangeLists.createList",
         "title": "Create Change List",
-        "category": "Smart Commit",
+        "category": "Git Change Lists",
         "icon": "$(add)"
       },
       {
-        "command": "smartCommit.deleteList",
+        "command": "gitChangeLists.deleteList",
         "title": "Delete Change List",
-        "category": "Smart Commit",
+        "category": "Git Change Lists",
         "icon": "$(trash)"
       },
       {
-        "command": "smartCommit.renameList",
+        "command": "gitChangeLists.renameList",
         "title": "Rename Change List",
-        "category": "Smart Commit",
+        "category": "Git Change Lists",
         "icon": "$(edit)"
       },
       {
-        "command": "smartCommit.setActiveList",
+        "command": "gitChangeLists.setActiveList",
         "title": "Set as Active Change List",
-        "category": "Smart Commit",
+        "category": "Git Change Lists",
         "icon": "$(check)"
       },
       {
-        "command": "smartCommit.moveToList",
+        "command": "gitChangeLists.moveToList",
         "title": "Move to Change List",
-        "category": "Smart Commit",
+        "category": "Git Change Lists",
         "icon": "$(move)"
       },
       {
-        "command": "smartCommit.commitList",
+        "command": "gitChangeLists.commitList",
         "title": "Commit Change List",
-        "category": "Smart Commit",
+        "category": "Git Change Lists",
         "icon": "$(git-commit)"
       },
       {
-        "command": "smartCommit.stageList",
+        "command": "gitChangeLists.stageList",
         "title": "Stage Change List",
-        "category": "Smart Commit",
+        "category": "Git Change Lists",
         "icon": "$(diff-added)"
       },
       {
-        "command": "smartCommit.toggleViewMode",
+        "command": "gitChangeLists.toggleViewMode",
         "title": "Toggle List/Tree View",
-        "category": "Smart Commit",
+        "category": "Git Change Lists",
         "icon": "$(list-tree)"
       },
       {
-        "command": "smartCommit.applyPatch",
+        "command": "gitChangeLists.applyPatch",
         "title": "Apply Patch to Change List",
-        "category": "Smart Commit",
+        "category": "Git Change Lists",
         "icon": "$(diff)"
       },
       {
-        "command": "smartCommit.createPatch",
+        "command": "gitChangeLists.createPatch",
         "title": "Create Patch from Change List",
-        "category": "Smart Commit",
+        "category": "Git Change Lists",
         "icon": "$(export)"
       },
       {
-        "command": "smartCommit.refresh",
+        "command": "gitChangeLists.refresh",
         "title": "Refresh Change Lists",
-        "category": "Smart Commit",
+        "category": "Git Change Lists",
         "icon": "$(refresh)"
       },
       {
-        "command": "smartCommit.guardedCommit",
+        "command": "gitChangeLists.guardedCommit",
         "title": "Commit (with Guard)",
-        "category": "Smart Commit",
+        "category": "Git Change Lists",
         "icon": "$(git-commit)"
       },
       {
-        "command": "smartCommit.setListColor",
+        "command": "gitChangeLists.setListColor",
         "title": "Set Change List Color",
-        "category": "Smart Commit",
+        "category": "Git Change Lists",
         "icon": "$(paintcan)"
       }
     ],
     "menus": {
       "view/title": [
         {
-          "command": "smartCommit.createList",
-          "when": "view == smartCommit.changeLists",
+          "command": "gitChangeLists.createList",
+          "when": "view == gitChangeLists.changeLists",
           "group": "navigation@1"
         },
         {
-          "command": "smartCommit.toggleViewMode",
-          "when": "view == smartCommit.changeLists",
+          "command": "gitChangeLists.toggleViewMode",
+          "when": "view == gitChangeLists.changeLists",
           "group": "navigation@2"
         },
         {
-          "command": "smartCommit.refresh",
-          "when": "view == smartCommit.changeLists",
+          "command": "gitChangeLists.refresh",
+          "when": "view == gitChangeLists.changeLists",
           "group": "navigation@3"
         }
       ],
       "view/item/context": [
         {
-          "command": "smartCommit.setActiveList",
-          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/ && viewItem != changeListActive && viewItem != changeListReadOnly",
+          "command": "gitChangeLists.setActiveList",
+          "when": "view == gitChangeLists.changeLists && viewItem =~ /^changeList/ && viewItem != changeListActive && viewItem != changeListReadOnly",
           "group": "1_state@1"
         },
         {
-          "command": "smartCommit.stageList",
-          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/",
+          "command": "gitChangeLists.stageList",
+          "when": "view == gitChangeLists.changeLists && viewItem =~ /^changeList/",
           "group": "2_actions@1"
         },
         {
-          "command": "smartCommit.commitList",
-          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/",
+          "command": "gitChangeLists.commitList",
+          "when": "view == gitChangeLists.changeLists && viewItem =~ /^changeList/",
           "group": "2_actions@2"
         },
         {
-          "command": "smartCommit.applyPatch",
-          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/",
+          "command": "gitChangeLists.applyPatch",
+          "when": "view == gitChangeLists.changeLists && viewItem =~ /^changeList/",
           "group": "2_actions@3"
         },
         {
-          "command": "smartCommit.createPatch",
-          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/",
+          "command": "gitChangeLists.createPatch",
+          "when": "view == gitChangeLists.changeLists && viewItem =~ /^changeList/",
           "group": "2_actions@4"
         },
         {
-          "command": "smartCommit.renameList",
-          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/ && viewItem != changeListReadOnly",
+          "command": "gitChangeLists.renameList",
+          "when": "view == gitChangeLists.changeLists && viewItem =~ /^changeList/ && viewItem != changeListReadOnly",
           "group": "3_edit@1"
         },
         {
-          "command": "smartCommit.setListColor",
-          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/ && viewItem != changeListReadOnly",
+          "command": "gitChangeLists.setListColor",
+          "when": "view == gitChangeLists.changeLists && viewItem =~ /^changeList/ && viewItem != changeListReadOnly",
           "group": "3_edit@2"
         },
         {
-          "command": "smartCommit.deleteList",
-          "when": "view == smartCommit.changeLists && viewItem =~ /^changeList/ && viewItem != changeListDefault && viewItem != changeListReadOnly",
+          "command": "gitChangeLists.deleteList",
+          "when": "view == gitChangeLists.changeLists && viewItem =~ /^changeList/ && viewItem != changeListDefault && viewItem != changeListReadOnly",
           "group": "3_edit@2"
         },
         {
-          "command": "smartCommit.moveToList",
-          "when": "view == smartCommit.changeLists && viewItem == changeListFile",
+          "command": "gitChangeLists.moveToList",
+          "when": "view == gitChangeLists.changeLists && viewItem == changeListFile",
           "group": "1_move@1"
         }
       ],
       "commandPalette": [
         {
-          "command": "smartCommit.deleteList",
+          "command": "gitChangeLists.deleteList",
           "when": "false"
         },
         {
-          "command": "smartCommit.renameList",
+          "command": "gitChangeLists.renameList",
           "when": "false"
         },
         {
-          "command": "smartCommit.commitList",
+          "command": "gitChangeLists.commitList",
           "when": "false"
         },
         {
-          "command": "smartCommit.stageList",
+          "command": "gitChangeLists.stageList",
           "when": "false"
         },
         {
-          "command": "smartCommit.createPatch",
+          "command": "gitChangeLists.createPatch",
           "when": "false"
         }
       ]
     },
     "keybindings": [
       {
-        "command": "smartCommit.setActiveList",
+        "command": "gitChangeLists.setActiveList",
         "key": "ctrl+shift+l",
         "mac": "cmd+shift+l",
-        "when": "view == smartCommit.changeLists"
+        "when": "view == gitChangeLists.changeLists"
       },
       {
-        "command": "smartCommit.moveToList",
+        "command": "gitChangeLists.moveToList",
         "key": "alt+shift+m",
-        "when": "view == smartCommit.changeLists && viewItem == changeListFile"
+        "when": "view == gitChangeLists.changeLists && viewItem == changeListFile"
       },
       {
-        "command": "smartCommit.guardedCommit",
+        "command": "gitChangeLists.guardedCommit",
         "key": "ctrl+enter",
         "mac": "cmd+enter",
-        "when": "scmRepository && config.smartCommit.commitGuard.interceptCommit && scmInputIsFocused"
+        "when": "scmRepository && config.gitChangeLists.commitGuard.interceptCommit && scmInputIsFocused"
       }
     ],
     "configuration": {
-      "title": "Smart Commit",
+      "title": "Git Change Lists",
       "properties": {
-        "smartCommit.defaultViewMode": {
+        "gitChangeLists.defaultViewMode": {
           "type": "string",
           "enum": [
             "list",
@@ -233,39 +233,39 @@
           "default": "list",
           "description": "Default view mode for displaying files in change lists"
         },
-        "smartCommit.showStatusBar": {
+        "gitChangeLists.showStatusBar": {
           "type": "boolean",
           "default": true,
           "description": "Show the active change list in the status bar"
         },
-        "smartCommit.confirmDeleteNonEmpty": {
+        "gitChangeLists.confirmDeleteNonEmpty": {
           "type": "boolean",
           "default": true,
           "description": "Ask for confirmation before deleting a non-empty change list"
         },
-        "smartCommit.autoActivateNew": {
+        "gitChangeLists.autoActivateNew": {
           "type": "boolean",
           "default": true,
           "description": "Automatically set newly created change lists as active"
         },
-        "smartCommit.commitGuard.enabled": {
+        "gitChangeLists.commitGuard.enabled": {
           "type": "boolean",
           "default": true,
           "description": "Warn when attempting to commit files from multiple change lists"
         },
-        "smartCommit.commitGuard.interceptCommit": {
+        "gitChangeLists.commitGuard.interceptCommit": {
           "type": "boolean",
           "default": false,
           "description": "Intercept the native Git commit command to apply the commit guard (requires restart)"
         },
-        "smartCommit.autoAssignStagedFiles": {
+        "gitChangeLists.autoAssignStagedFiles": {
           "type": "boolean",
           "default": true,
           "description": "Automatically assign externally staged files to the active change list"
         },
-        "smartCommit.debug.enableLogging": {
+        "gitChangeLists.debug.enableLogging": {
           "type": "boolean",
-          "default": true,
+          "default": false,
           "description": "Enable debug logging to the output channel (verbose)"
         }
       }
@@ -292,7 +292,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/joaob/vscode-smart-commit"
+    "url": "https://github.com/maxinne-dev/vscode-git-change-lists"
   },
   "license": "MIT"
 }

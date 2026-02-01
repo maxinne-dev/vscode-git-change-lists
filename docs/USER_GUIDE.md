@@ -810,7 +810,7 @@ Optimize for large projects:
 - **Explore Features:** See [FEATURES.md](FEATURES.md) for detailed feature docs
 - **Configure Settings:** Check [CONFIGURATION.md](CONFIGURATION.md) for all options
 - **Get Help:** Visit [FAQ.md](FAQ.md) for common questions
-- **Report Issues:** [GitHub Issues](https://github.com/joaob/vscode-smart-commit/issues)
+- **Report Issues:** [GitHub Issues](https://github.com/maxinne-dev/vscode-smart-commit/issues)
 
 ---
 

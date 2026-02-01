@@ -613,9 +613,9 @@ All editors based on VS Code's Extension API are compatible.
 ## Still Have Questions?
 
 - **Check Documentation:** [README.md](../README.md), [USER_GUIDE.md](USER_GUIDE.md), [FEATURES.md](FEATURES.md)
-- **Search Issues:** [GitHub Issues](https://github.com/joaob/vscode-smart-commit/issues)
-- **Ask Community:** [GitHub Discussions](https://github.com/joaob/vscode-smart-commit/discussions)
-- **Report Bug:** [Open an Issue](https://github.com/joaob/vscode-smart-commit/issues/new)
+- **Search Issues:** [GitHub Issues](https://github.com/maxinne-dev/vscode-smart-commit/issues)
+- **Ask Community:** [GitHub Discussions](https://github.com/maxinne-dev/vscode-smart-commit/discussions)
+- **Report Bug:** [Open an Issue](https://github.com/maxinne-dev/vscode-smart-commit/issues/new)
 
 ---
 

@@ -11,13 +11,17 @@ Features and improvements planned for future releases. See the [Roadmap](../READ
 
 ---
 
-## [0.0.1] - 2026-01-31
-
-### Initial Release
-
-First public release of Smart Commit! This release brings JetBrains-style change list management to VS Code and compatible editors.
+## [1.0.0] - 2026-02-01
 
 ### Added
+- Initial release of Smart Commit.
+- Custom Named Change Lists.
+- Integrated Staging Workflow.
+- Commit Guard (prevent mixed commits).
+- List and Tree View modes.
+- Status Bar integration.
+- Patch Management (Create/Apply).
+- Auto-assignment of changes to active list.
 
 #### Core Features
 - **Change List Management**
@@ -136,7 +140,7 @@ First public release of Smart Commit! This release brings JetBrains-style change
 
 - This is an early release (0.0.1) with core functionality complete
 - Active development continues - see [Roadmap](../README.md#roadmap)
-- Feedback and contributions welcome on [GitHub](https://github.com/joaob/vscode-smart-commit)
+- Feedback and contributions welcome on [GitHub](https://github.com/maxinne-dev/vscode-smart-commit)
 
 ---
 
@@ -197,10 +201,10 @@ Maintainers will move unreleased changes to versioned sections during releases.
 
 ## Links
 
-- [GitHub Repository](https://github.com/joaob/vscode-smart-commit)
-- [Issue Tracker](https://github.com/joaob/vscode-smart-commit/issues)
-- [Releases](https://github.com/joaob/vscode-smart-commit/releases)
+- [GitHub Repository](https://github.com/maxinne-dev/vscode-smart-commit)
+- [Issue Tracker](https://github.com/maxinne-dev/vscode-smart-commit/issues)
+- [Releases](https://github.com/maxinne-dev/vscode-smart-commit/releases)
 - [Documentation](../README.md)
 
-[Unreleased]: https://github.com/joaob/vscode-smart-commit/compare/v0.0.1...HEAD
-[0.0.1]: https://github.com/joaob/vscode-smart-commit/releases/tag/v0.0.1
+[Unreleased]: https://github.com/maxinne-dev/vscode-smart-commit/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/maxinne-dev/vscode-smart-commit/releases/tag/v1.0.0

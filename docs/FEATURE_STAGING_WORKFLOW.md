@@ -1,6 +1,6 @@
 # Feature: Integrated Staging Workflow
 
-> **Status: ✓ Implemented in v0.0.1**
+> **Status: ✓ Implemented in v1.0.0**
 >
 > This document describes the integrated staging workflow that replaced direct commits with a staging-based flow that integrates with VS Code's native commit UI and other extensions.
 

@@ -277,7 +277,7 @@ export function registerCommands(
         }
 
         try {
-          const newList = await changeListManager.create(name.trim(), undefined, false);
+          const newList = await changeListManager.create(name.trim(), undefined, undefined, false);
           targetListId = newList.id;
         } catch (error) {
           vscode.window.showErrorMessage(`Failed to create change list: ${error}`);

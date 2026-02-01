@@ -1,6 +1,6 @@
 # Smart Commit Configuration
 
-Complete reference for all configuration settings in Smart Commit v0.0.1.
+Complete reference for all configuration settings in Smart Commit v1.0.0.
 
 ---
 
@@ -766,4 +766,6 @@ Smart Commit's settings are defined in `package.json` under `contributes.configu
 
 ---
 
-Have configuration questions? [Open an issue](https://github.com/joaob/vscode-smart-commit/issues) or check the [FAQ](FAQ.md)!
+Have configuration questions? [Open an issue](https://github.com/maxinne-dev/vscode-smart-commit/issues) or check the [FAQ](FAQ.md)!
+
+- [GitHub Repository](https://github.com/maxinne-dev/vscode-smart-commit)

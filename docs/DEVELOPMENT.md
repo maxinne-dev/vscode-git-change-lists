@@ -48,7 +48,7 @@ tsc --version     # 5.x.x
 ### Clone Repository
 
 ```bash
-git clone https://github.com/joaob/vscode-smart-commit.git
+git clone https://github.com/maxinne-dev/vscode-smart-commit.git
 cd vscode-smart-commit
 ```
 
@@ -799,7 +799,7 @@ npm version major
 - **Read Architecture Docs**: [OVERVIEW.md](../OVERVIEW.md), [BLUEPRINT.md](../BLUEPRINT.md)
 - **Review Code**: Browse `src/` to understand implementation
 - **Contribute**: See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
-- **Ask Questions**: [GitHub Discussions](https://github.com/joaob/vscode-smart-commit/discussions)
+- **Ask Questions**: [GitHub Discussions](https://github.com/maxinne-dev/vscode-smart-commit/discussions)
 
 ---
 

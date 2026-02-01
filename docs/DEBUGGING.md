@@ -190,4 +190,4 @@ No sensitive data (passwords, secrets) is logged. However, be mindful when shari
 - [CONFIGURATION.md](CONFIGURATION.md#smartcommitdebugenablelogging) - Debug logging configuration details
 - [CONTRIBUTING.md](CONTRIBUTING.md#reporting-bugs) - Reporting issues with logs
 
-For general troubleshooting, see the [FAQ Troubleshooting section](FAQ.md#troubleshooting) or [open an issue](https://github.com/joaob/vscode-smart-commit/issues) with your debug logs attached.
+For general troubleshooting, see the [FAQ Troubleshooting section](FAQ.md#troubleshooting) or [open an issue](https://github.com/maxinne-dev/vscode-smart-commit/issues) with your debug logs attached.

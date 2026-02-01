@@ -47,13 +47,13 @@ This project adheres to a Code of Conduct that all contributors are expected to 
 Found a bug? Help us improve by reporting it:
 
 **Before Submitting:**
-1. Check [existing issues](https://github.com/joaob/vscode-smart-commit/issues) for duplicates
+1. Check [existing issues](https://github.com/maxinne-dev/vscode-smart-commit/issues) for duplicates
 2. Try the latest version (bug may be fixed)
 3. Enable debug logging and reproduce the issue
 
 **Creating a Bug Report:**
 
-[Open a new issue](https://github.com/joaob/vscode-smart-commit/issues/new) with:
+[Open a new issue](https://github.com/maxinne-dev/vscode-smart-commit/issues/new) with:
 
 **Title:** Clear, specific description (e.g., "Drag-and-drop fails with large file lists")
 
@@ -94,13 +94,13 @@ Found a bug? Help us improve by reporting it:
 Have an idea for improvement? We'd love to hear it!
 
 **Before Suggesting:**
-1. Check [existing feature requests](https://github.com/joaob/vscode-smart-commit/labels/enhancement)
+1. Check [existing feature requests](https://github.com/maxinne-dev/vscode-smart-commit/labels/enhancement)
 2. Review the [Roadmap](../README.md#roadmap)
 3. Consider if it aligns with project goals
 
 **Creating a Feature Request:**
 
-[Open a new issue](https://github.com/joaob/vscode-smart-commit/issues/new) with label `enhancement`:
+[Open a new issue](https://github.com/maxinne-dev/vscode-smart-commit/issues/new) with label `enhancement`:
 
 **Title:** Feature summary (e.g., "Add color coding for change lists")
 
@@ -145,9 +145,9 @@ Want to fix a bug or implement a feature? Awesome!
 
 2. **Fork and clone**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/vscode-smart-commit.git
-   cd vscode-smart-commit
-   ```
+git clone https://github.com/maxinne-dev/vscode-smart-commit.git
+cd vscode-smart-commit
+```
 
 3. **Set up development environment**
    - See [DEVELOPMENT.md](DEVELOPMENT.md) for detailed setup
@@ -220,7 +220,7 @@ Documentation improvements are always welcome!
 
 ```bash
 # Clone repository
-git clone https://github.com/YOUR_USERNAME/vscode-smart-commit.git
+git clone https://github.com/maxinne-dev/vscode-smart-commit.git
 cd vscode-smart-commit
 
 # Install dependencies
@@ -592,7 +592,7 @@ Closes #123
 
 ### Automated Tests (Future)
 
-Not yet implemented in v0.0.1. Planned for future versions:
+Not yet implemented in v0.1.0. Planned for future versions:
 - Unit tests with Jest
 - Integration tests with VS Code Test Runner
 - E2E tests for workflows
@@ -634,8 +634,8 @@ Update docs when changing:
 
 ### Getting Help
 
-- **Questions**: [GitHub Discussions](https://github.com/joaob/vscode-smart-commit/discussions)
-- **Bugs**: [GitHub Issues](https://github.com/joaob/vscode-smart-commit/issues)
+- **Questions**: [GitHub Discussions](https://github.com/maxinne-dev/vscode-smart-commit/discussions)
+- **Bugs**: [GitHub Issues](https://github.com/maxinne-dev/vscode-smart-commit/issues)
 - **Chat**: (Future) Discord/Slack community
 
 ### Staying Informed

@@ -1,6 +1,6 @@
 # Smart Commit Features
 
-Comprehensive documentation of all features available in Smart Commit v0.0.1.
+Comprehensive documentation of all features available in Smart Commit v1.0.0.
 
 ---
 
@@ -1032,4 +1032,6 @@ Smart Commit v0.0.1 delivers a robust foundation for change list management:
 - See [CONFIGURATION.md](CONFIGURATION.md) for settings reference
 - See [Roadmap](../README.md#roadmap) for upcoming features
 
-Have a feature request? [Open an issue](https://github.com/joaob/vscode-smart-commit/issues)!
+Have a feature request? [Open an issue](https://github.com/maxinne-dev/vscode-smart-commit/issues)!
+
+- [GitHub Repository](https://github.com/maxinne-dev/vscode-smart-commit)

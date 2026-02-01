@@ -109,7 +109,7 @@ Install from a downloaded `.vsix` file:
 
 #### Step 1: Download VSIX
 
-- **From Releases**: [GitHub Releases](https://github.com/joaob/vscode-smart-commit/releases)
+- **From Releases**: [GitHub Releases](https://github.com/maxinne-dev/vscode-smart-commit/releases)
 - **From Marketplace**: Download VSIX option (right side of extension page)
 
 #### Step 2: Install VSIX
@@ -134,13 +134,13 @@ Install from a downloaded `.vsix` file:
 
 ```bash
 # Visual Studio Code
-code --install-extension smart-commit-0.0.1.vsix
+code --install-extension smart-commit-1.0.0.vsix
 
 # VSCodium
-codium --install-extension smart-commit-0.0.1.vsix
+codium --install-extension smart-commit-1.0.0.vsix
 
 # Cursor
-cursor --install-extension smart-commit-0.0.1.vsix
+cursor --install-extension smart-commit-1.0.0.vsix
 ```
 
 Replace `smart-commit-0.0.1.vsix` with the actual filename.
@@ -154,7 +154,7 @@ Build and install from source code:
 #### Step 1: Clone Repository
 
 ```bash
-git clone https://github.com/joaob/vscode-smart-commit.git
+git clone https://github.com/maxinne-dev/vscode-smart-commit.git
 cd vscode-smart-commit
 ```
 
@@ -176,7 +176,7 @@ npm run compile
 npm run package
 ```
 
-This creates `smart-commit-0.0.1.vsix` in the current directory.
+This creates `smart-commit-1.0.0.vsix` in the current directory.
 
 #### Step 5: Install VSIX
 
@@ -300,7 +300,7 @@ VSCodium is a Microsoft-free distribution of VS Code. Smart Commit works identic
 
 2. **From VSIX**:
    ```bash
-   codium --install-extension smart-commit-0.0.1.vsix
+   codium --install-extension smart-commit-1.0.0.vsix
    ```
 
 **VSCodium-Specific Notes**
@@ -423,7 +423,7 @@ If installed from marketplace:
 
 ### Manual Update from VSIX
 
-1. Download new `.vsix` file from [Releases](https://github.com/joaob/vscode-smart-commit/releases)
+1. Download new `.vsix` file from [Releases](https://github.com/maxinne-dev/vscode-smart-commit/releases)
 2. Install new VSIX (overwrites old version)
 3. Reload editor
 
@@ -547,7 +547,7 @@ Extension state is stored in workspace storage:
 If you encounter issues during installation:
 
 1. **Check FAQ**: [docs/FAQ.md](FAQ.md)
-2. **Search Issues**: [GitHub Issues](https://github.com/joaob/vscode-smart-commit/issues)
+2. **Search Issues**: [GitHub Issues](https://github.com/maxinne-dev/vscode-smart-commit/issues)
 3. **Open New Issue**: Provide:
    - Editor name and version
    - Operating system
@@ -564,7 +564,7 @@ After successful installation:
 1. **Read User Guide**: [USER_GUIDE.md](USER_GUIDE.md) for workflows
 2. **Explore Features**: [FEATURES.md](FEATURES.md) for details
 3. **Configure Settings**: [CONFIGURATION.md](CONFIGURATION.md) for customization
-4. **Join Community**: [GitHub Discussions](https://github.com/joaob/vscode-smart-commit/discussions)
+4. **Join Community**: [GitHub Discussions](https://github.com/maxinne-dev/vscode-smart-commit/discussions)
 
 ---
 
