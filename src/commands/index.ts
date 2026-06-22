@@ -222,17 +222,31 @@ export function registerCommands(
 
   // Move to Change List
   disposables.push(
-    vscode.commands.registerCommand(COMMANDS.MOVE_TO_LIST, async (node?: FileNode, nodes?: FileNode[]) => {
+    vscode.commands.registerCommand(COMMANDS.MOVE_TO_LIST, async (node?: unknown, nodes?: unknown[]) => {
       // Get selected files
       let filesToMove: string[] = [];
 
       if (nodes && nodes.length > 0) {
         // Multi-selection
         filesToMove = nodes
-          .filter((n): n is FileNode => n.type === 'file')
-          .map((n) => n.change.resourceUri.fsPath);
-      } else if (node && node.type === 'file') {
-        filesToMove = [node.change.resourceUri.fsPath];
+          .map((n) => {
+            const item = n as { type?: string; change?: { resourceUri?: vscode.Uri }; resourceUri?: vscode.Uri };
+            if (item && item.type === 'file' && item.change?.resourceUri) {
+              return item.change.resourceUri.fsPath;
+            }
+            if (item && item.resourceUri) {
+              return item.resourceUri.fsPath;
+            }
+            return '';
+          })
+          .filter(Boolean);
+      } else if (node) {
+        const item = node as { type?: string; change?: { resourceUri?: vscode.Uri }; resourceUri?: vscode.Uri };
+        if (item.type === 'file' && item.change?.resourceUri) {
+          filesToMove = [item.change.resourceUri.fsPath];
+        } else if (item.resourceUri) {
+          filesToMove = [item.resourceUri.fsPath];
+        }
       }
 
       if (filesToMove.length === 0) {
