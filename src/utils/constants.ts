@@ -35,6 +35,7 @@ export const CONFIG = {
   COMMIT_GUARD_ENABLED: 'commitGuard.enabled',
   INTERCEPT_COMMIT: 'commitGuard.interceptCommit',
   AUTO_ASSIGN_STAGED: 'autoAssignStagedFiles',
+  STAGE_ON_MOVE: 'stageOnMove',
   DEBUG_LOGGING: 'debug.enableLogging',
 } as const;
 

@@ -7,6 +7,7 @@ import {
   GitFileStatus,
 } from '../types';
 import { GitService } from './gitService';
+import type { ConfigService } from './configService';
 import {
   STORAGE_KEYS,
   STATE_SCHEMA_VERSION,
@@ -26,7 +27,8 @@ export class ChangeListManager implements vscode.Disposable {
 
   constructor(
     private readonly workspaceState: vscode.Memento,
-    private readonly gitService: GitService
+    private readonly gitService: GitService,
+    private readonly configService: ConfigService
   ) {
     this.state = this.createInitialState();
   }
@@ -396,11 +398,18 @@ export class ChangeListManager implements vscode.Disposable {
       files: filePaths,
     });
 
+    // Read the setting on every operation so changes take effect immediately.
+    // When disabled, change lists become a purely organizational concept
+    // (JetBrains semantics) and never touch the Git index.
+    const stageOnMove = this.configService.getStageOnMove();
+
     // Handle moves to Unversioned Files list (unstage files)
     if (targetListId === UNVERSIONED_LIST_ID) {
       const uris = filePaths.map((p) => vscode.Uri.file(p));
       try {
-        await this.gitService.unstageFiles(uris);
+        if (stageOnMove) {
+          await this.gitService.unstageFiles(uris);
+        }
 
         // Remove from file mapping so they fall back to being untracked (which getFilesForList handles)
         for (const filePath of filePaths) {
@@ -427,7 +436,7 @@ export class ChangeListManager implements vscode.Disposable {
         filesToStage.push(filePath);
       }
 
-      if (filesToStage.length > 0) {
+      if (stageOnMove && filesToStage.length > 0) {
         const uris = filesToStage.map((p) => vscode.Uri.file(p));
         try {
           await this.gitService.stageFiles(uris);
@@ -462,12 +471,23 @@ export class ChangeListManager implements vscode.Disposable {
       .filter((change) => {
         const isUntracked = this.mapGitStatus(change.status) === GitFileStatus.Untracked;
 
-        if (listId === UNVERSIONED_LIST_ID) {
-          return isUntracked;
+        if (isUntracked) {
+          if (this.configService.getStageOnMove()) {
+            // Default behavior: untracked files only ever appear in the
+            // Unversioned list until they are staged (which moveFiles does).
+            return listId === UNVERSIONED_LIST_ID;
+          }
+          // Visual-only mode: files are never staged implicitly, so respect the
+          // explicit file mapping. Untracked files with a mapping show up in
+          // their mapped list; unmapped ones stay in the Unversioned list.
+          const mappedListId = this.state.fileMapping[change.uri.fsPath];
+          if (listId === UNVERSIONED_LIST_ID) {
+            return mappedListId === undefined;
+          }
+          return mappedListId === listId;
         }
 
-        // For other lists, exclude untracked files
-        if (isUntracked) {
+        if (listId === UNVERSIONED_LIST_ID) {
           return false;
         }
 

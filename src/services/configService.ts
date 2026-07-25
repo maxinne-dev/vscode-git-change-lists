@@ -63,6 +63,13 @@ export class ConfigService {
   }
 
   /**
+   * Get whether moving files between change lists should stage/unstage them in Git
+   */
+  getStageOnMove(): boolean {
+    return this.getConfig().get<boolean>(CONFIG.STAGE_ON_MOVE, true);
+  }
+
+  /**
    * Get whether debug logging is enabled
    */
   getDebugLoggingEnabled(): boolean {
