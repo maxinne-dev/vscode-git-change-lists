@@ -263,6 +263,11 @@
           "default": true,
           "description": "Automatically assign externally staged files to the active change list"
         },
+        "gitChangeLists.stageOnMove": {
+          "type": "boolean",
+          "default": true,
+          "description": "Stage files when moving them into a change list and unstage them when moving them to the Unversioned list. When disabled, change lists are purely visual groups that do not affect the Git staging area; use the 'Stage Change List' command to stage files explicitly."
+        },
         "gitChangeLists.debug.enableLogging": {
           "type": "boolean",
           "default": false,

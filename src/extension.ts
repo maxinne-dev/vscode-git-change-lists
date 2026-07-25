@@ -36,7 +36,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
     // Initialize change list manager with workspace state
     logger.debug('Initializing change list manager...');
-    const changeListManager = new ChangeListManager(context.workspaceState, gitService);
+    const changeListManager = new ChangeListManager(context.workspaceState, gitService, configService);
     await changeListManager.initialize();
     logger.info(`Change list manager initialized with ${changeListManager.getLists().length} lists`);
 
